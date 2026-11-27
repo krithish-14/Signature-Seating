@@ -160,8 +160,8 @@ p {
   height: var(--header);
   display: flex;
   align-items: center;
-  background: var(--forest);
-  border-bottom: 1px solid rgba(224, 177, 90, 0.45);
+  background: #fff;
+  border-bottom: 1px solid rgba(14, 61, 52, 0.12);
 }
 
 .site-header .wrap {
@@ -180,7 +180,7 @@ p {
 .brand img {
   height: 70px;
   width: auto;
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
 }
 
 .nav {
@@ -191,7 +191,7 @@ p {
 
 .nav a {
   text-decoration: none;
-  color: var(--ivory);
+  color: var(--forest);
   font-size: 0.74rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -199,7 +199,7 @@ p {
 }
 
 .nav a:hover {
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 
 .nav-cta {
@@ -263,7 +263,9 @@ p {
 
 .hero {
   position: relative;
-  min-height: clamp(340px, 46vh, 440px);
+  width: 100%;
+  height: 560px;
+  min-height: 560px;
   display: flex;
   align-items: flex-end;
   color: var(--ivory);
@@ -938,6 +940,13 @@ dialog::backdrop {
   .menu-toggle {
     display: grid;
     place-items: center;
+    border-color: rgba(14, 61, 52, 0.28);
+  }
+
+  .menu-toggle span:not(.sr),
+  .menu-toggle span:not(.sr)::before,
+  .menu-toggle span:not(.sr)::after {
+    background: var(--forest);
   }
 
   .nav {
@@ -950,8 +959,9 @@ dialog::backdrop {
     align-items: stretch;
     gap: 0;
     padding: 8px 20px 18px;
-    background: var(--forest);
-    border-bottom: 1px solid rgba(224, 177, 90, 0.35);
+    background: #fff;
+    border-bottom: 1px solid rgba(14, 61, 52, 0.12);
+    box-shadow: 0 12px 24px rgba(8, 40, 34, 0.08);
   }
 
   .nav.is-open {
@@ -960,7 +970,8 @@ dialog::backdrop {
 
   .nav a {
     padding: 14px 0;
-    border-bottom: 1px solid rgba(247, 242, 234, 0.12);
+    border-bottom: 1px solid rgba(14, 61, 52, 0.1);
+    color: var(--forest);
   }
 
   .nav-cta {
@@ -975,8 +986,8 @@ dialog::backdrop {
 
   .hero {
     height: auto;
-    min-height: 0;
-    max-height: 260px;
+    min-height: 220px;
+    max-height: 300px;
   }
 
   .hero-copy {
