@@ -247,9 +247,10 @@ h3 {
 }
 
 .brand img {
-  height: 68px;
+  height: 72px;
   width: auto;
   mix-blend-mode: screen;
+  filter: brightness(1.25) contrast(1.05);
 }
 
 .nav {
@@ -493,8 +494,10 @@ h3 {
 
 .about-visual img {
   width: 100%;
-  height: 340px;
+  height: auto;
+  aspect-ratio: 3 / 1;
   object-fit: cover;
+  object-position: center;
 }
 
 .about-copy .lede + .lede {
@@ -945,9 +948,10 @@ h3 {
 }
 
 .footer-logo img {
-  height: 72px;
+  height: 84px;
   width: auto;
   mix-blend-mode: screen;
+  filter: brightness(1.25) contrast(1.05);
 }
 
 .footer-social {
@@ -1083,7 +1087,7 @@ dialog::backdrop {
   }
 
   .about-visual img {
-    height: 280px;
+    aspect-ratio: 16 / 9;
   }
 
   .collection-card {
@@ -1264,7 +1268,7 @@ dialog::backdrop {
   }
 
   .about-visual img {
-    height: 180px;
+    aspect-ratio: 16 / 9;
   }
 
   .collection-grid {
