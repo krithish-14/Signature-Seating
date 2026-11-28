@@ -22,14 +22,6 @@ const featured = {
     ["Chair", "Louis Ghost Chair", "louis-ghost.webp", "Acrylic Louis ghost chair with arms"],
     ["Chair", "Hi Back White Chair", "hiback-white.webp", "High-back white cushion chair"],
     ["Chair", "Fancy Wooden Chair", "fancy-wooden.webp", "Fancy wooden chair"]
-  ],
-  set: [
-    ["Set", "VIP Leather Sofa", "vip-leather-sofa.webp", "Black button-tufted leather sofa with two matching armchairs"],
-    ["Set", "Channel Tufted Sofa (White)", "channel-sofa-white.webp", "White modular channel-tufted sofa"],
-    ["Set", "Cream Double Sofa", "cream-double-sofa.webp", "Cream double sofa lounge arrangement"],
-    ["Set", "Ratan Sofa Big", "ratan-sofa-big.webp", "Large rattan sofa lounge arrangement"],
-    ["Set", "Modular Channel Sofa", "modular-channel-sofa.webp", "Modular channel sofa arrangement"],
-    ["Set", "White Double Sofa", "white-double-sofa.webp", "White double sofa lounge arrangement"]
   ]
 };
 
@@ -233,8 +225,11 @@ const sections = navLinks
 
 function updateActiveNav() {
   const marker = window.scrollY + 120;
-  let current = sections[0];
-  sections.forEach((section) => {
+  const ordered = sections
+    .slice()
+    .sort((a, b) => a.offsetTop - b.offsetTop);
+  let current = ordered[0];
+  ordered.forEach((section) => {
     if (section.offsetTop <= marker) current = section;
   });
   navLinks.forEach((link) => {
@@ -259,4 +254,15 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
 } else {
   document.querySelectorAll(".reveal").forEach((node) => node.classList.add("is-visible"));
+}
+
+const heroSlides = [...document.querySelectorAll(".hero-media img")];
+if (heroSlides.length > 1) {
+  let heroIndex = heroSlides.findIndex((img) => img.classList.contains("is-active"));
+  if (heroIndex < 0) heroIndex = 0;
+  window.setInterval(() => {
+    heroSlides[heroIndex].classList.remove("is-active");
+    heroIndex = (heroIndex + 1) % heroSlides.length;
+    heroSlides[heroIndex].classList.add("is-active");
+  }, 5500);
 }
