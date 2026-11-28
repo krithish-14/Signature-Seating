@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Impress Signature Seating | Luxury event seating in Chennai</title>
   <meta name="description" content="Impress Signature Seating offers luxury sofas, diwans, and designer chairs for weddings, corporate events, exhibitions, VIP lounges, and celebrations in Chennai.">
-  <meta name="theme-color" content="#0e3d34">
+  <meta name="theme-color" content="#0B4035">
   <meta property="og:title" content="Impress Signature Seating">
   <meta property="og:description" content="Luxury sofas, royal diwans, and designer chairs for weddings and events in Chennai.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.impressseating.com/">
-  <meta property="og:image" content="https://www.impressseating.com/images/hero/sofas.webp">
+  <meta property="og:image" content="https://www.impressseating.com/images/events/weddings.webp">
   <link rel="icon" href="fav.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=35">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,8 +39,9 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap">
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
       <a class="brand" href="#home" aria-label="Impress Signature Seating">
         <img src="images/brand/logo.png" alt="Impress Signature Seating" width="256" height="160">
       </a>
@@ -49,140 +50,141 @@
         <span class="sr">Menu</span>
       </button>
       <nav class="nav" id="nav" aria-label="Primary">
-        <a href="#collections">Collections</a>
-        <a href="#catalogue">Catalogue</a>
-        <a href="#occasions">Occasions</a>
-        <a href="https://wa.me/919087210003" class="nav-cta" target="_blank" rel="noopener">Request a quote</a>
+        <a href="#home" data-nav>Home</a>
+        <a href="#collections" data-nav>Collections</a>
+        <a href="#solutions" data-nav>Solutions</a>
+        <a href="#why" data-nav>Why Impress</a>
+        <a href="#about" data-nav>About</a>
+        <a href="https://wa.me/919087210003" class="nav-cta" target="_blank" rel="noopener">Request a Quote</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="home">
-      <div class="hero-stage" aria-roledescription="carousel" aria-label="Seating in event settings">
-        <div class="slide is-active">
-          <img src="images/hero/sofas.webp" alt="A ballroom set with rows of white lounge sofas and a floral aisle" fetchpriority="high">
-        </div>
-        <div class="slide" aria-hidden="true">
-          <img src="images/events/vip.webp" alt="A lounge of curved velvet sofas in magenta, teal, purple, and yellow">
-        </div>
-        <div class="slide" aria-hidden="true">
-          <img src="images/events/weddings.webp" alt="Gold banquet chairs with white oval backs around marble tables">
-        </div>
-        <div class="slide" aria-hidden="true">
-          <img src="images/hero/chairs.webp" alt="Rows of royal blue velvet chairs set on a lawn at night">
-        </div>
-        <div class="slide" aria-hidden="true">
-          <img src="images/hero/banner-1.webp" alt="Rattan sofa and armchairs with white cushions in a warm studio">
-        </div>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-ui">
-          <div class="dots" role="tablist" aria-label="Choose a hero image">
-            <button type="button" aria-label="Ballroom sofas" aria-current="true"></button>
-            <button type="button" aria-label="Colour lounge"></button>
-            <button type="button" aria-label="Gold wedding chairs"></button>
-            <button type="button" aria-label="Blue lawn chairs"></button>
-            <button type="button" aria-label="Rattan seating"></button>
-          </div>
-        </div>
+      <div class="hero-media" aria-hidden="true">
+        <img src="images/events/weddings.webp" alt="" fetchpriority="high">
+        <div class="hero-shade"></div>
       </div>
-      <div class="hero-copy">
-        <h1>Seating for the room people <em>remember.</em></h1>
-        <p class="hero-lede">Luxury sofas, royal diwans, and designer chairs for weddings, corporate gatherings, exhibitions, VIP lounges, and private celebrations.</p>
+      <div class="wrap hero-copy reveal">
+        <p class="eyebrow light">Luxury event seating</p>
+        <h1>Seating for the moments people <em>remember.</em></h1>
+        <p class="hero-lede">Luxury, comfort, and design — seating solutions crafted to make every celebration extraordinary.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#catalogue">Browse the collection</a>
-          <a class="btn btn-line" href="https://wa.me/919087210003" target="_blank" rel="noopener">Request a quote</a>
+          <a class="btn btn-gold" href="#collections">Explore Collections</a>
+          <a class="btn btn-ghost" href="https://wa.me/919087210003" target="_blank" rel="noopener">Request a Quote</a>
+        </div>
+      </div>
+      <svg class="hero-curve" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,32 C360,64 1080,0 1440,32 L1440,64 L0,64 Z"></path>
+      </svg>
+    </section>
+
+    <section class="feature-strip" aria-label="Brand strengths">
+      <div class="wrap feature-grid">
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">◆</span>
+          <p>Premium Craftsmanship</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">◆</span>
+          <p>Event-Ready Designs</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">◆</span>
+          <p>Versatile Collections</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">◆</span>
+          <p>On-Time Delivery</p>
         </div>
       </div>
     </section>
 
-    <div class="band" aria-hidden="true">
-      <ul class="band-track">
-        <li>Weddings</li><li>Receptions</li><li>Engagements</li><li>Corporate events</li><li>Product launches</li><li>Exhibitions</li><li>VIP lounges</li><li>Private celebrations</li>
-        <li>Weddings</li><li>Receptions</li><li>Engagements</li><li>Corporate events</li><li>Product launches</li><li>Exhibitions</li><li>VIP lounges</li><li>Private celebrations</li>
-      </ul>
-    </div>
-
-    <section class="section" id="about">
-      <div class="wrap welcome">
-        <figure>
-          <img src="images/events/vip.webp" alt="A circular lounge of colourful ribbed velvet sofas around a low table" loading="lazy">
-        </figure>
-        <div class="welcome-copy">
-          <p class="eyebrow">The house</p>
+    <section class="section about" id="about">
+      <div class="wrap about-grid reveal">
+        <div class="about-visual">
+          <div class="about-blob" aria-hidden="true"></div>
+          <figure>
+            <img src="images/events/vip.webp" alt="A circular lounge of colourful ribbed velvet sofas around a low table" loading="lazy">
+          </figure>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">About us</p>
           <h2>Welcome to Impress Signature Seating</h2>
-          <p class="lede">Impress Signature Seating offers a distinguished collection of luxury sofas, premium lounge seating, elegant chairs, and designer diwan arrangements, made for weddings, corporate events, exhibitions, VIP lounges, and special celebrations.</p>
-          <p class="lede">The pieces are chosen to lift the room and give guests a place that feels considered, from the family lounge to the last row.</p>
+          <span class="gold-rule" aria-hidden="true"></span>
+          <p class="lede">Impress Signature Seating offers a distinguished collection of luxury sofas, premium lounge seating, elegant chairs, and designer diwan arrangements for weddings, corporate events, exhibitions, VIP lounges, and private celebrations.</p>
+          <p class="lede">Every piece is chosen to lift the room and give guests a place that feels considered, from the family lounge to the last row.</p>
+          <a class="btn btn-outline" href="#why">Know More About Us</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="collections">
+    <section class="section collections" id="collections">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Collections</p>
-            <h2>Three ways to seat a celebration</h2>
-          </div>
-          <p class="lede">Sofas for the lounge, diwans for the family and VIP floor, and chairs for ceremonies, banquets, and bars.</p>
+        <div class="section-intro light reveal">
+          <p class="eyebrow light">Our collections</p>
+          <h2>Three ways to seat a celebration</h2>
+          <p class="lede light">Solutions for weddings, corporate events, exhibitions and more — designed to match every space and occasion.</p>
         </div>
-        <div class="pillars">
-          <a class="pillar" href="#catalogue" data-jump="sofa">
+        <div class="collection-grid reveal">
+          <a class="collection-card" href="#catalogue" data-jump="sofa">
             <img src="images/hero/banner-2.webp" alt="Blush velvet sofa with two matching armchairs" loading="lazy">
-            <div class="pillar-copy">
-              <span class="pillar-index">01</span>
+            <div class="collection-card-copy">
+              <span class="feature-icon" aria-hidden="true">◆</span>
               <h3>Sofas</h3>
-              <p>Premium lounge seating for receptions, stages, and guest lounges.</p>
+              <p>Premium sofa seating for receptions, lounges, and VIP spaces.</p>
             </div>
           </a>
-          <a class="pillar" href="#catalogue" data-jump="diwan">
+          <a class="collection-card" href="#catalogue" data-jump="diwan">
             <img src="images/hero/diwans.webp" alt="A hall lined with white and brightly coloured diwans" loading="lazy">
-            <div class="pillar-copy">
-              <span class="pillar-index">02</span>
+            <div class="collection-card-copy">
+              <span class="feature-icon" aria-hidden="true">◆</span>
               <h3>Diwans</h3>
-              <p>Traditional and contemporary lounges for family seating and royal settings.</p>
+              <p>Stylish and versatile diwans for seating and social gatherings.</p>
             </div>
           </a>
-          <a class="pillar" href="#catalogue" data-jump="chair">
+          <a class="collection-card" href="#catalogue" data-jump="chair">
             <img src="images/hero/chairs.webp" alt="Rows of royal blue velvet chairs set on a lawn at night" loading="lazy">
-            <div class="pillar-copy">
-              <span class="pillar-index">03</span>
+            <div class="collection-card-copy">
+              <span class="feature-icon" aria-hidden="true">◆</span>
               <h3>Chairs</h3>
-              <p>Gold, wood, acrylic, and lounge chairs for every place at the table.</p>
+              <p>Classic, comfortable chairs for every occasion.</p>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="statement">
-      <div class="wrap">
-        <p>Comfort, style, and a clear sense of occasion guide every setting.</p>
+    <section class="statement" id="why">
+      <div class="wrap statement-inner reveal">
+        <span class="gold-line" aria-hidden="true"></span>
+        <p>Comfort, style, and a wider sense of occasion guide every seating.</p>
+        <span class="gold-line" aria-hidden="true"></span>
       </div>
     </section>
 
     <section class="section catalogue" id="catalogue">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Catalogue</p>
-            <h2>Pieces ready for the floor</h2>
-          </div>
-          <p class="lede">A short selection from each collection. Choose sofas, diwans, or chairs, then move through the pieces.</p>
+        <div class="section-intro reveal">
+          <p class="eyebrow">Featured catalogue</p>
+          <h2>Pieces ready for the floor</h2>
+          <p class="lede">A curated selection of luxury seating pieces designed for elegant events and memorable experiences.</p>
         </div>
-        <div class="filters" role="group" aria-label="Choose a collection">
+        <div class="filters reveal" role="group" aria-label="Choose a collection">
           <button type="button" data-filter="sofa" aria-pressed="true">Sofas</button>
           <button type="button" data-filter="diwan" aria-pressed="false">Diwans</button>
           <button type="button" data-filter="chair" aria-pressed="false">Chairs</button>
+          <button type="button" data-filter="set" aria-pressed="false">Sets</button>
         </div>
-        <div class="showcase" aria-roledescription="carousel" aria-label="Selected pieces">
-          <button type="button" class="showcase-nav" id="product-prev" aria-label="Previous piece">←</button>
+        <div class="showcase reveal" aria-roledescription="carousel" aria-label="Selected pieces">
+          <button type="button" class="round-nav dark" id="product-prev" aria-label="Previous piece">←</button>
           <div class="showcase-frame">
             <button type="button" class="showcase-photo" id="showcase-open" aria-label="View the piece larger">
               <img id="showcase-img" alt="">
             </button>
           </div>
-          <button type="button" class="showcase-nav" id="product-next" aria-label="Next piece">→</button>
+          <button type="button" class="round-nav dark" id="product-next" aria-label="Next piece">→</button>
         </div>
         <div class="showcase-copy">
           <p class="showcase-kind" id="showcase-kind"></p>
@@ -195,68 +197,82 @@
       </div>
     </section>
 
-    <section class="section" id="occasions">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Occasions</p>
-            <h2>Seating shaped to the event</h2>
-          </div>
+    <section class="section solutions" id="solutions">
+      <div class="wrap solution-carousel" data-carousel data-carousel-loop>
+        <div class="section-intro reveal">
+          <p class="eyebrow">Occasions</p>
+          <h2>Seating shaped to the event</h2>
           <p class="lede">The same inventory is arranged differently for a mandap, a boardroom, a launch, or a family lounge.</p>
         </div>
-        <div class="occasion-grid">
-          <article class="occasion-card">
-            <img src="images/events/weddings.webp" alt="Gold and white banquet chairs arranged for a wedding reception" loading="lazy">
-            <div>
-              <p class="eyebrow">Weddings</p>
-              <h3>For the ceremony and the long evening after</h3>
-              <p>Sofas, royal diwans, designer chairs, bridal seating, and low lounge furniture for grand weddings, destination and beach celebrations, receptions, and engagements.</p>
-            </div>
-          </article>
-          <article class="occasion-card">
-            <img src="images/events/corporate.webp" alt="Four cream armchairs arranged for a meeting lounge" loading="lazy">
-            <div>
-              <p class="eyebrow">Corporate events</p>
-              <h3>A composed room for people who came to talk</h3>
-              <p>Executive chairs, luxury sofas, and hospitality seating for conferences, leadership summits, annual meetings, award nights, and networking evenings.</p>
-            </div>
-          </article>
-          <article class="occasion-card">
-            <img src="images/events/launches.webp" alt="White daybeds with yellow bolsters under draped gold and white fabric" loading="lazy">
-            <div>
-              <p class="eyebrow">Product launches</p>
-              <h3>A setting that keeps the brand in the frame</h3>
-              <p>VIP chairs, designer sofas, contemporary lounges, and diwans for unveilings, media events, investor meetings, and showcases.</p>
-            </div>
-          </article>
-          <article class="occasion-card">
-            <img src="images/events/exhibitions.webp" alt="Wooden cross-back chairs in an outdoor courtyard at dusk" loading="lazy">
-            <div>
-              <p class="eyebrow">Exhibitions</p>
-              <h3>Somewhere to pause between the stands</h3>
-              <p>Reception seating, designer chairs, and lounge furniture for trade shows, expos, and hospitality corners where conversations need a place to sit.</p>
-            </div>
-          </article>
-          <article class="occasion-card">
-            <img src="images/events/vip.webp" alt="A circular lounge of colourful ribbed velvet sofas" loading="lazy">
-            <div>
-              <p class="eyebrow">VIP lounges</p>
-              <h3>A quieter floor for the people you seat first</h3>
-              <p>Statement sofas, royal diwans, and low lounge furniture for wedding family lounges, executive hospitality, and private guest zones.</p>
-            </div>
-          </article>
-          <article class="occasion-card">
-            <img src="images/events/celebrations.webp" alt="A white channel-tufted sofa with two matching armchairs" loading="lazy">
-            <div>
-              <p class="eyebrow">Celebrations</p>
-              <h3>Anniversaries, birthdays, and the family gathering</h3>
-              <p>Sofas, chairs, and diwans for engagements, cultural evenings, private dinners, and festive occasions, from an intimate room to a full reception.</p>
-            </div>
-          </article>
+        <div class="solution-stage reveal">
+          <button type="button" class="round-nav dark solution-nav" data-carousel-prev aria-label="Previous occasions">←</button>
+          <div class="solution-track card-carousel-track">
+            <article class="solution-card">
+              <img src="images/events/weddings.webp" alt="Gold and white banquet chairs arranged for a wedding reception" loading="lazy">
+              <div class="solution-body">
+                <p class="eyebrow">Weddings</p>
+                <h3>For the ceremony and the long evening after</h3>
+                <p>Sofas, royal diwans, designer chairs, bridal seating, and low lounge furniture for grand weddings, destination and beach celebrations, receptions, and engagements.</p>
+              </div>
+            </article>
+            <article class="solution-card">
+              <img src="images/events/corporate.webp" alt="Four cream armchairs arranged for a meeting lounge" loading="lazy">
+              <div class="solution-body">
+                <p class="eyebrow">Corporate events</p>
+                <h3>A composed room for people who came to talk</h3>
+                <p>Executive chairs, luxury sofas, and hospitality seating for conferences, leadership summits, annual meetings, award nights, and networking evenings.</p>
+              </div>
+            </article>
+            <article class="solution-card">
+              <img src="images/events/launches.webp" alt="White daybeds with yellow bolsters under draped gold and white fabric" loading="lazy">
+              <div class="solution-body">
+                <p class="eyebrow">Product launches</p>
+                <h3>A setting that keeps the brand in the frame</h3>
+                <p>VIP chairs, designer sofas, contemporary lounges, and diwans for unveilings, media events, investor meetings, and showcases.</p>
+              </div>
+            </article>
+            <article class="solution-card">
+              <img src="images/events/exhibitions.webp" alt="Wooden cross-back chairs in an outdoor courtyard at dusk" loading="lazy">
+              <div class="solution-body">
+                <p class="eyebrow">Exhibitions</p>
+                <h3>Somewhere to pause between the stands</h3>
+                <p>Reception seating, designer chairs, and lounge furniture for trade shows, expos, and hospitality corners where conversations need a place to sit.</p>
+              </div>
+            </article>
+            <article class="solution-card">
+              <img src="images/events/vip.webp" alt="A circular lounge of colourful ribbed velvet sofas" loading="lazy">
+              <div class="solution-body">
+                <p class="eyebrow">VIP lounges</p>
+                <h3>A quieter floor for the people you seat first</h3>
+                <p>Statement sofas, royal diwans, and low lounge furniture for wedding family lounges, executive hospitality, and private guest zones.</p>
+              </div>
+            </article>
+            <article class="solution-card">
+              <img src="images/events/celebrations.webp" alt="A white channel-tufted sofa with two matching armchairs" loading="lazy">
+              <div class="solution-body">
+                <p class="eyebrow">Celebrations</p>
+                <h3>Anniversaries, birthdays, and the family gathering</h3>
+                <p>Sofas, chairs, and diwans for engagements, cultural evenings, private dinners, and festive occasions, from an intimate room to a full reception.</p>
+              </div>
+            </article>
+          </div>
+          <button type="button" class="round-nav dark solution-nav" data-carousel-next aria-label="Next occasions">→</button>
         </div>
       </div>
     </section>
 
+    <section class="section quote-cta" id="quote">
+      <div class="wrap">
+        <div class="quote-banner reveal">
+          <div class="quote-copy">
+            <p class="eyebrow light">Enquire</p>
+            <h2>Planning an event?</h2>
+            <p>Let's create the perfect seating experience for your venue.</p>
+            <a class="btn btn-gold" href="https://wa.me/919087210003" target="_blank" rel="noopener">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -265,16 +281,21 @@
         <a class="footer-logo" href="#home" aria-label="Impress Signature Seating">
           <img src="images/brand/logo.png" alt="Impress Signature Seating" width="256" height="160">
         </a>
-        <p>Premium seating for special occasions.</p>
+        <p>Premium seating for memorable celebrations.</p>
       </div>
-      <div>
-        <p class="eyebrow">Visit</p>
-        <p class="footer-detail"><a href="https://www.google.com/maps/search/?api=1&amp;query=No.+86%2F1B1A+Toll+Plaza+Sea+City+Main+Road+East+Coast+Road+Uthandi+Chennai+603112" target="_blank" rel="noopener">No. 86/1B1A, Toll Plaza, Sea City Main Road, East Coast Road, near Uthandi, Chennai 603112</a></p>
-      </div>
-      <div>
-        <p class="eyebrow">Contact</p>
-        <p><a href="tel:+919087210003">+91 90872 10003</a></p>
+      <div class="footer-contact">
+        <p class="eyebrow light">Contact</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=No.+86%2F1B1A+Toll+Plaza+Sea+City+Main+Road+East+Coast+Road+Uthandi+Chennai+603112" target="_blank" rel="noopener">No. 86/1B1A, Toll Plaza, Sea City Main Road, East Coast Road, near Uthandi, Chennai 603112</a></p>
         <p><a href="mailto:info@impressdecors.com">info@impressdecors.com</a></p>
+        <p><a href="tel:+919087210003">+91 90872 10003</a></p>
+      </div>
+      <div class="footer-links">
+        <p class="eyebrow light">Quick links</p>
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#why">Why Impress</a>
+        <a href="#about">About</a>
       </div>
     </div>
     <div class="wrap legal">
@@ -294,7 +315,7 @@
     </div>
   </dialog>
 
-  <script src="main.js?v=7"></script>
+  <script src="main.js?v=34"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>

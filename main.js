@@ -22,6 +22,14 @@ const featured = {
     ["Chair", "Louis Ghost Chair", "louis-ghost.webp", "Acrylic Louis ghost chair with arms"],
     ["Chair", "Hi Back White Chair", "hiback-white.webp", "High-back white cushion chair"],
     ["Chair", "Fancy Wooden Chair", "fancy-wooden.webp", "Fancy wooden chair"]
+  ],
+  set: [
+    ["Set", "VIP Leather Sofa", "vip-leather-sofa.webp", "Black button-tufted leather sofa with two matching armchairs"],
+    ["Set", "Channel Tufted Sofa (White)", "channel-sofa-white.webp", "White modular channel-tufted sofa"],
+    ["Set", "Cream Double Sofa", "cream-double-sofa.webp", "Cream double sofa lounge arrangement"],
+    ["Set", "Ratan Sofa Big", "ratan-sofa-big.webp", "Large rattan sofa lounge arrangement"],
+    ["Set", "Modular Channel Sofa", "modular-channel-sofa.webp", "Modular channel sofa arrangement"],
+    ["Set", "White Double Sofa", "white-double-sofa.webp", "White double sofa lounge arrangement"]
   ]
 };
 
@@ -126,45 +134,6 @@ lightbox.addEventListener("click", (event) => {
 buildDots();
 showProduct(0);
 
-const slides = [...document.querySelectorAll(".slide")];
-const dots = [...document.querySelectorAll(".dots button")];
-let slideIndex = 0;
-let timer;
-
-function showSlide(index) {
-  slideIndex = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => {
-    const active = i === slideIndex;
-    slide.classList.toggle("is-active", active);
-    if (active) slide.removeAttribute("aria-hidden");
-    else slide.setAttribute("aria-hidden", "true");
-  });
-  dots.forEach((dot, i) => {
-    if (i === slideIndex) dot.setAttribute("aria-current", "true");
-    else dot.removeAttribute("aria-current");
-  });
-}
-
-function startSlides() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  stopSlides();
-  timer = window.setInterval(() => showSlide(slideIndex + 1), 5200);
-}
-
-function stopSlides() {
-  window.clearInterval(timer);
-}
-
-dots.forEach((dot, index) => {
-  dot.addEventListener("click", () => {
-    showSlide(index);
-    startSlides();
-  });
-});
-document.querySelector(".hero-stage").addEventListener("mouseenter", stopSlides);
-document.querySelector(".hero-stage").addEventListener("mouseleave", startSlides);
-startSlides();
-
 const menuToggle = document.querySelector("#menu-toggle");
 const nav = document.querySelector("#nav");
 menuToggle.addEventListener("click", () => {
@@ -177,3 +146,117 @@ nav.querySelectorAll("a").forEach((link) => {
     menuToggle.setAttribute("aria-expanded", "false");
   });
 });
+
+document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const track = carousel.querySelector(".card-carousel-track");
+  const prev = carousel.querySelector("[data-carousel-prev]");
+  const next = carousel.querySelector("[data-carousel-next]");
+  if (!track) return;
+
+  const loop = carousel.hasAttribute("data-carousel-loop");
+  let looping = false;
+  let setWidth = 0;
+  let originalCount = track.children.length;
+
+  const gapSize = () => {
+    const styles = getComputedStyle(track);
+    return parseFloat(styles.columnGap || styles.gap) || 16;
+  };
+
+  const step = () => {
+    const card = track.children[0];
+    if (!card) return 300;
+    return card.getBoundingClientRect().width + gapSize();
+  };
+
+  const measureSet = () => {
+    const cards = [...track.children].slice(0, originalCount);
+    if (!cards.length) return 0;
+    const gap = gapSize();
+    return cards.reduce((total, card) => total + card.getBoundingClientRect().width + gap, 0);
+  };
+
+  const jumpBy = (delta) => {
+    looping = true;
+    const previous = track.style.scrollBehavior;
+    track.style.scrollBehavior = "auto";
+    track.scrollLeft += delta;
+    track.style.scrollBehavior = previous;
+    requestAnimationFrame(() => {
+      looping = false;
+    });
+  };
+
+  const syncLoop = () => {
+    if (!loop || looping || !setWidth) return;
+    if (track.scrollLeft >= setWidth - 1) {
+      jumpBy(-setWidth);
+    }
+  };
+
+  if (loop) {
+    const originals = [...track.children];
+    originalCount = originals.length;
+    originals.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+    const refresh = () => {
+      setWidth = measureSet();
+    };
+    refresh();
+    window.addEventListener("resize", refresh);
+    track.addEventListener("scroll", syncLoop, { passive: true });
+  }
+
+  if (prev) {
+    prev.addEventListener("click", () => {
+      const amount = step();
+      if (loop && setWidth && track.scrollLeft <= amount + 2) {
+        jumpBy(setWidth);
+      }
+      track.scrollBy({ left: -amount, behavior: "smooth" });
+    });
+  }
+  if (next) {
+    next.addEventListener("click", () => {
+      track.scrollBy({ left: step(), behavior: "smooth" });
+    });
+  }
+});
+
+const navLinks = [...document.querySelectorAll("[data-nav]")];
+const sections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+function updateActiveNav() {
+  const marker = window.scrollY + 120;
+  let current = sections[0];
+  sections.forEach((section) => {
+    if (section.offsetTop <= marker) current = section;
+  });
+  navLinks.forEach((link) => {
+    link.classList.toggle("is-active", link.getAttribute("href") === `#${current.id}`);
+  });
+}
+
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+updateActiveNav();
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.16 });
+
+  document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+} else {
+  document.querySelectorAll(".reveal").forEach((node) => node.classList.add("is-visible"));
+}
