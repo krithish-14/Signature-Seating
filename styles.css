@@ -1144,10 +1144,10 @@ dialog::backdrop {
   }
 
   .hero {
-    height: 360px;
-    min-height: 360px;
-    max-height: 360px;
-    align-items: flex-end;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    align-items: flex-start;
   }
 
   .hero > .wrap {
@@ -1166,8 +1166,13 @@ dialog::backdrop {
       linear-gradient(90deg, rgba(244, 235, 224, 0.82) 0%, rgba(244, 235, 224, 0.45) 55%, rgba(244, 235, 224, 0.12) 100%);
   }
 
+  .hero-media {
+    position: absolute;
+    inset: 0;
+  }
+
   .hero-copy {
-    padding: 12px 0 28px;
+    padding: 16px 0 44px;
     max-width: none;
     background: none;
     border-radius: 0;
@@ -1218,21 +1223,24 @@ dialog::backdrop {
   }
 
   .hero-curve {
-    height: 36px;
+    height: 28px;
   }
 
   .feature-strip {
-    padding: 12px 0;
+    padding: 10px 0;
+    margin-top: -2px;
   }
 
   .feature-grid {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 18px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    padding-bottom: 2px;
   }
 
   .feature-grid::-webkit-scrollbar {
@@ -1240,15 +1248,14 @@ dialog::backdrop {
   }
 
   .feature-item {
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 0 0 auto;
     gap: 6px;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .feature-item p {
-    font-size: 0.58rem;
-    letter-spacing: 0.06em;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
     white-space: nowrap;
   }
 
