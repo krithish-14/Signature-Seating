@@ -9,7 +9,7 @@
   --muted: #5f675f;
   --line: rgba(11, 64, 53, 0.12);
   --white: #ffffff;
-  --header: 84px;
+  --header: 108px;
   --radius: 22px;
   --radius-sm: 14px;
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -247,10 +247,8 @@ h3 {
 }
 
 .brand img {
-  height: 72px;
+  height: 96px;
   width: auto;
-  mix-blend-mode: screen;
-  filter: brightness(1.25) contrast(1.05);
 }
 
 .nav {
@@ -948,10 +946,8 @@ h3 {
 }
 
 .footer-logo img {
-  height: 84px;
+  height: 120px;
   width: auto;
-  mix-blend-mode: screen;
-  filter: brightness(1.25) contrast(1.05);
 }
 
 .footer-social {
@@ -1101,7 +1097,7 @@ dialog::backdrop {
 
 @media (max-width: 760px) {
   :root {
-    --header: 72px;
+    --header: 88px;
   }
 
   .wrap,
@@ -1110,7 +1106,7 @@ dialog::backdrop {
   }
 
   .brand img {
-    height: 56px;
+    height: 72px;
   }
 
   .menu-toggle {
