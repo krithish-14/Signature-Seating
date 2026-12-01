@@ -998,11 +998,15 @@ h3 {
 }
 
 .legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
   margin-top: 36px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 252, 246, 0.12);
-  font-size: 0.88rem;
-  text-align: center;
+  font-size: 0.84rem;
 }
 
 .legal p {
@@ -1015,6 +1019,59 @@ h3 {
 .credit-name {
   color: #6ea8d9;
   font-weight: 600;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.legal-links a {
+  color: rgba(255, 252, 246, 0.88);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.legal-links a:hover {
+  color: var(--gold);
+}
+
+.legal-page {
+  background: var(--champagne);
+  min-height: 60vh;
+}
+
+.legal-page h1 {
+  margin-bottom: 16px;
+}
+
+.legal-page h2 {
+  margin: 28px 0 10px;
+  font-size: 1.35rem;
+}
+
+.legal-page p {
+  max-width: 46rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.legal-page a:not(.btn) {
+  color: var(--forest);
+  font-weight: 500;
+}
+
+.legal-page .btn {
+  margin-top: 28px;
+}
+
+.legal-page .header-inner .nav-cta {
+  margin-left: auto;
 }
 
 dialog {
@@ -1337,6 +1394,11 @@ dialog::backdrop {
 
   .solution-card img {
     height: 120px;
+  }
+
+  .legal {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .section-head .btn {
